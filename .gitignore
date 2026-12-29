@@ -1,0 +1,7 @@
+*.obj
+*.qm
+*.res
+*.exe
+*.log
+moc_*
+qrc_*

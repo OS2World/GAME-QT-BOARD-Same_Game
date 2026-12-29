@@ -16,11 +16,11 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include <QtGui/QApplication>
+#include <QApplication>
+#include <QIcon>
 #include <QLibraryInfo>
 #include <QLocale>
 #include <QTranslator>
-#include <QTextCodec>
 #include "mainwindow.h"
 
 int main(int argc, char *argv[])
@@ -30,14 +30,12 @@ int main(int argc, char *argv[])
     QString locale = QLocale::system().name();
 
     QTranslator qtTranslator;
-    qtTranslator.load(QString("qt_") + locale, QLibraryInfo::location(QLibraryInfo::TranslationsPath));
-    app.installTranslator(&qtTranslator);
+    if (qtTranslator.load(QString("qtbase_") + locale, QLibraryInfo::path(QLibraryInfo::TranslationsPath)))
+        app.installTranslator(&qtTranslator);
 
     QTranslator ownTranslator;
-    ownTranslator.load(QString("samegame_") + locale, ":/translations");
-    app.installTranslator(&ownTranslator);
-
-    QTextCodec::setCodecForTr(QTextCodec::codecForName("utf8"));
+    if (ownTranslator.load(QString("samegame_") + locale, ":/translations"))
+        app.installTranslator(&ownTranslator);
 
 #ifdef WIN32
     app.setWindowIcon(QIcon(":/icons/samegame.png"));

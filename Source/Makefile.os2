@@ -1,0 +1,34 @@
+# Qt 6 build for OS/2 and ArcaOS (needs gcc-c++, make and qt6-qtbase-devel).
+# A plain Makefile: qmake cannot parse the include paths of this GCC.
+SHELL = /@unixroot/usr/bin/sh
+export SHELL
+QT = /@unixroot/usr/lib/qt6
+CXXFLAGS = -std=c++17 -O2 -Zomf -march=i686 -mstackrealign -Wall -DQT_NO_IPV6 -DQT_NO_DEBUG \
+           -I. -I$(QT)/include -I$(QT)/include/QtCore -I$(QT)/include/QtGui -I$(QT)/include/QtWidgets
+LDFLAGS = -Zomf -Zstack 0x2000 -Zhigh-mem -Zlinker "DISABLE 1121" -Zlinker /PM:PM -Zno-fork
+LIBS = -L$(QT)/lib -lQt6Widgets_dll -lQt6Gui_dll -lQt6Core_dll -lpthread -lcx
+
+QM = samegame_en.qm samegame_es.qm samegame_fi.qm
+OBJS = main.obj mainwindow.obj samegamewidget.obj moc_mainwindow.obj moc_samegamewidget.obj qrc_samegame.obj
+
+samegame.exe: $(OBJS) samegame.res
+	g++ $(LDFLAGS) -o $@ $(OBJS) $(LIBS)
+	wrc -q -bt=os2 samegame.res $@
+
+samegame.res: samegame_os2.rc samegame_os2.ico
+	wrc -q -r -bt=os2 -fo=$@ samegame_os2.rc
+
+moc_%.cpp: %.h
+	$(QT)/bin/moc.exe $< -o $@
+
+%.qm: %.ts
+	$(QT)/bin/lrelease.exe $< -qm $@
+
+qrc_samegame.cpp: samegame.qrc samegame.png samegame.svg $(QM)
+	$(QT)/bin/rcc.exe -name samegame samegame.qrc -o $@
+
+%.obj: %.cpp
+	g++ $(CXXFLAGS) -c -o $@ $<
+
+clean:
+	rm -f $(OBJS) $(QM) moc_*.cpp qrc_samegame.cpp samegame.res samegame.exe

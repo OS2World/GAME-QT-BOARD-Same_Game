@@ -19,7 +19,7 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
-#include <QtGui/QMainWindow>
+#include <QMainWindow>
 
 class QAction;
 class QLabel;
@@ -41,6 +41,7 @@ public slots:
 
 private slots:
     void newGame();
+    void toggleFullScreen();
     void rules();
     void about();
 
@@ -53,6 +54,7 @@ private:
 
     QAction *newGameAct;
     QAction *quitAct;
+    QAction *fullScreenAct;
     QAction *rulesAct;
     QAction *aboutAct;
 

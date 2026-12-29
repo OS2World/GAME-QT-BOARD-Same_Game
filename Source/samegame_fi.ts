@@ -86,6 +86,10 @@ Tämän ohjelman mukana pitäisi tulla kopio GPL-lisenssistä. Jos näin ei ole,
         <source>&amp;Help</source>
         <translation type="unfinished">&amp;Ohje</translation>
     </message>
+    <message>
+        <source>&amp;Full screen</source>
+        <translation>&amp;Koko näyttö</translation>
+    </message>
 </context>
 <context>
     <name>SameGameWidget</name>

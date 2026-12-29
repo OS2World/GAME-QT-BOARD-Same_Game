@@ -16,7 +16,7 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include <QtGui>
+#include <QtWidgets>
 
 #include <cstdlib>
 #include <ctime>
@@ -192,11 +192,11 @@ void SameGameWidget::mousePressEvent(QMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton)
     {
-        int mx = event->pos().x();
-        int my = event->pos().y();
+        int mx = event->position().toPoint().x();
+        int my = event->position().toPoint().y();
         int col = mx * getCols() / width();
         int row = my * getRows() / height();
-        if (countNeighbours(col, row) > 0)
+        if (col >= 0 && col < getCols() && row >= 0 && row < getRows() && countNeighbours(col, row) > 0)
         {
             removePieces(col, row, getPieceAt(col, row));
             repaint(0, 0, width(), height());
@@ -233,9 +233,12 @@ void SameGameWidget::mousePressEvent(QMouseEvent *event)
 
 void SameGameWidget::paintEvent(QPaintEvent *event)
 {
+    Q_UNUSED(event);
     QPainter painter(this);
-    QRect dirtyRect = event->rect();
-    painter.fillRect(dirtyRect, QColor(0,0,0));
+    painter.setRenderHint(QPainter::Antialiasing);
+    // lay the board out on the whole widget, also when only a part of it is redrawn
+    QRect area = rect();
+    painter.fillRect(area, QColor(0,0,0));
 
     QColor colors[5] =
     {
@@ -246,10 +249,10 @@ void SameGameWidget::paintEvent(QPaintEvent *event)
         QColor(0xff, 0xff, 0x00)
     };
 
-    int ox = dirtyRect.left();
-    int oy = dirtyRect.top();
-    int ow = dirtyRect.right() - ox;
-    int oh = dirtyRect.bottom() - oy;
+    int ox = area.left();
+    int oy = area.top();
+    int ow = area.width();
+    int oh = area.height();
 
     int dw = 65536 * ow / getCols();
     int dh = 65536 * oh / getRows();

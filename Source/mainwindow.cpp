@@ -16,7 +16,7 @@
     along with this program.  If not, see <http://www.gnu.org/licenses/>.
 */
 
-#include <QtGui>
+#include <QtWidgets>
 #include "mainwindow.h"
 #include "samegamewidget.h"
 
@@ -81,6 +81,11 @@ void MainWindow::newGame()
     game->restart();
 }
 
+void MainWindow::toggleFullScreen()
+{
+    setWindowState(windowState() ^ Qt::WindowFullScreen);
+}
+
 void MainWindow::rules()
 {
     QMessageBox::information(this, tr("Rules"), tr("SameGame is a puzzle game with the following rules:\n\n"
@@ -115,8 +120,12 @@ void MainWindow::createActions()
     connect(newGameAct, SIGNAL(triggered()), this, SLOT(newGame()));
 
     quitAct = new QAction(tr("&Quit"), this);
-    quitAct->setShortcuts(QKeySequence::Quit);
+    quitAct->setShortcuts({ QKeySequence(Qt::CTRL | Qt::Key_X), QKeySequence(Qt::CTRL | Qt::Key_Q) });
     connect(quitAct, SIGNAL(triggered()), this, SLOT(close()));
+
+    fullScreenAct = new QAction(tr("&Full screen"), this);
+    fullScreenAct->setShortcuts({ QKeySequence(Qt::ALT | Qt::Key_Return), QKeySequence(Qt::ALT | Qt::Key_Enter) });
+    connect(fullScreenAct, SIGNAL(triggered()), this, SLOT(toggleFullScreen()));
 
     rulesAct = new QAction(tr("&Rules"), this);
     rulesAct->setShortcuts(QKeySequence::HelpContents);
@@ -130,6 +139,7 @@ void MainWindow::createMenus()
 {
     gameMenu = menuBar()->addMenu(tr("&Game"));
     gameMenu->addAction(newGameAct);
+    gameMenu->addAction(fullScreenAct);
     gameMenu->addAction(quitAct);
 
     helpMenu = menuBar()->addMenu(tr("&Help"));

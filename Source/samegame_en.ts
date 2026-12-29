@@ -77,6 +77,10 @@ You should have received a copy of the GNU General Public License along with thi
         <source>&amp;Help</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>&amp;Full screen</source>
+        <translation>&amp;Full screen</translation>
+    </message>
 </context>
 <context>
     <name>SameGameWidget</name>
